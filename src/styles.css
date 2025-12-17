@@ -1,0 +1,452 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #222; /* Dark desk background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Mobile Simulation Container */
+#app-container {
+    width: 100%;
+    /* On Desktop: Simulate Mobile */
+    max-width: 440px; 
+    max-height: 920px; 
+    aspect-ratio: 9 / 18; 
+    
+    position: relative;
+    background-color: #000;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    border: 12px solid #111; 
+    border-radius: 35px;
+    margin: auto; 
+}
+
+/* Real Mobile Adaptation */
+@media screen and (max-width: 480px) {
+    html, body {
+        background-color: #000; /* No dark desk bg on real mobile */
+        display: block;
+    }
+    
+    #app-container {
+        max-width: 100%;
+        max-height: 100%;
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        aspect-ratio: unset; /* Let it fill screen */
+    }
+}
+
+/* ... Phase Styles remain ... */
+
+
+
+/* Transparent Inputs aligned to Background slots */
+.transparent-input {
+    position: absolute;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px; 
+    color: #333;
+    padding-left: 0px; 
+    line-height: normal; 
+}
+
+/* CSS-based Input Group Styling */
+/* CSS-based Input Group Styling */
+/* CSS-based Input Group Styling */
+.form-container-absolute {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Removed Flexbox to allow manual absolute positioning */
+}
+
+.input-group {
+    background: #ffffff;  /* Solid white to block background text */
+    border-radius: 12px; 
+    padding: 8px 15px; 
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: 46px; 
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    
+    position: absolute; /* Back to manual absolute */
+    width: 80%;
+    left: 10%;
+    pointer-events: auto;
+    cursor: text; /* Indicates the whole box is clickable */
+}
+
+/* Initial estimates based on previous 39.3% start + gaps */
+.group-job { top: 40%; }
+.group-name { top: 48%; }
+.message-group {
+    height: 100px; 
+    align-items: flex-start; 
+    padding-top: 12px;
+    top: 56%; /* Initial position */
+}
+/* ... */
+/* Submit Button Area adjustment */
+.submit-area {
+    position: absolute; /* Manual positioning */
+    top: 70%;
+    left: 10%;
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    pointer-events: auto;
+    z-index: 50; /* Ensure it is clickable over any layers */
+    cursor: pointer;
+}
+
+.input-label {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    color: #0088cc; 
+    font-weight: bold;
+    margin-right: 15px;
+    min-width: 50px; 
+    white-space: nowrap; /* Prevent ugly line breaks */
+    pointer-events: none;
+}
+
+/* Phase Management */
+.phase {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.5s ease;
+}
+
+.phase.active {
+    opacity: 1;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.phase.hidden {
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Video Phase */
+#video-phase {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#opening-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Play Button Overlay */
+.play-btn-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 20;
+    pointer-events: none; /* Click falls through to container usually, but we might want this clickable */
+}
+
+/* Triangle */
+.play-btn-overlay::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 0;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-left: 25px solid white;
+    margin-left: 5px; /* Visual center adjustment */
+}
+
+#video-phase:hover .play-btn-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.hide-on-play {
+    transition: opacity 0.5s;
+}
+
+/* Form Phase */
+#form-phase {
+    background: #1a1a1a url('assets/Wishbg.png') no-repeat center top;
+    background-size: 100% 100%;
+}
+
+/* Logos */
+.logo {
+    position: absolute;
+    width: 25vw; 
+    max-width: 110px;
+    height: auto;
+    z-index: 25; /* Higher than updated overlays */
+}
+
+.top-left {
+    top: 30px;
+    left: 20px;
+}
+
+.top-right {
+    top: 35px;
+    right: 20px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
+/* Form Container Absolute Positioning */
+/* Form Container styling is already defined above at line 73 */
+
+#wish-form {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    pointer-events: auto;
+}
+
+/* Word Art Asset */
+.word-art-asset {
+    position: absolute;
+    top: 25%; /* Above inputs */
+    left: 10%;
+    width: 80%;
+    height: auto;
+    /* Blend mode might be needed if it has black bg */
+    border-radius: 10px;
+}
+
+/* Real Input Styling - FORCE OVERRIDE */
+#jobid, #username, #message {
+    border: 0 !important;
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    border-radius: 0 !important;
+    
+    font-size: 16px;
+    color: #333;
+    width: 100%;
+    height: 100%; 
+    padding: 0;
+    margin: 0;
+    display: block;
+}
+
+#message {
+    /* padding-top removed to align with label */
+    line-height: 1.5;
+    resize: none;
+}
+
+/* Transparent Inputs aligned to Background slots */
+.transparent-input {
+    position: absolute;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px; 
+    color: #333;
+    padding-left: 0px; 
+    line-height: normal; 
+}
+
+/* Field 1: Job ID */
+.field-jobid {
+    top: 36.5%;      /* Nudged UP slightly more */
+    left: 32%;       
+    width: 55%;
+    height: 4%;      
+}
+
+/* Field 2: Name */
+.field-name {
+    top: 43.5%;      /* Nudged UP */
+    left: 32%;       
+    width: 55%;
+    height: 4%;
+}
+
+/* Field 3: Message (Textarea) */
+.field-message {
+    top: 53.5%;       
+    left: 15%;      
+    width: 75%;
+    height: 15%;
+    resize: none;
+    padding-top: 5px;
+    line-height: 1.5;
+}
+
+/* Submit Button Area */
+.submit-area {
+    position: absolute;
+    top: 72%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: auto;
+}
+
+#submit-btn {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Toast Notification */
+/* Toast Notification */
+.toast {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(255, 255, 255, 0.95); /* Bright premium white */
+    color: #333;
+    padding: 20px 40px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 500;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+    white-space: nowrap;
+    
+    /* Premium Effects */
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 1);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy pop-in */
+}
+
+/* Success Icon (Checkmark) */
+.toast::before {
+    content: '✓';
+    display: block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    background: #07c160; /* Success Green */
+    color: white;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    box-shadow: 0 4px 10px rgba(7, 193, 96, 0.3);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1); /* Scale up effect */
+}
+
+
+
+/* Admin Features */
+#admin-trigger {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 50px;
+    z-index: 99;
+    /* Transparent trigger */
+}
+
+.admin-modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.admin-modal.hidden {
+    display: none;
+}
+
+.admin-content {
+    background: #333;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-height: 80%;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.admin-actions button {
+    margin: 10px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#data-preview {
+    margin-top: 20px;
+    font-size: 12px;
+    text-align: left;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #555;
+    padding: 5px;
+}
